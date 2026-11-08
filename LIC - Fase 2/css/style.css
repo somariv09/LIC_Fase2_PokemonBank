@@ -1,0 +1,133 @@
+:root {
+  --pokemon-azul: #2A75BB;
+  --pokemon-amarillo: #FFCB05;
+  --pokemon-rojo: #CC0000;
+  --pokemon-negro: #1D1D1D;
+}
+
+.boton-pokemon-azul {
+  background-color: var(--pokemon-azul);
+  border-color: var(--pokemon-azul);
+  color: white;
+}
+.boton-pokemon-azul:hover {
+  background-color: #1e5a94;
+  border-color: #1e5a94;
+  color: white;
+}
+
+.boton-pokemon-amarillo {
+  background-color: var(--pokemon-amarillo);
+  border-color: var(--pokemon-amarillo);
+  color: var(--pokemon-negro);
+}
+.boton-pokemon-amarillo:hover {
+  background-color: #e6b800;
+  border-color: #e6b800;
+  color: var(--pokemon-negro);
+}
+
+.boton-pokemon-rojo {
+  background-color: var(--pokemon-rojo);
+  border-color: var(--pokemon-rojo);
+  color: white;
+}
+.boton-pokemon-rojo:hover {
+  background-color: #a30000;
+  border-color: #a30000;
+  color: white;
+}
+
+.boton-pokemon-negro {
+  background-color: var(--pokemon-negro);
+  border-color: var(--pokemon-negro);
+  color: white;
+}
+.boton-pokemon-negro:hover {
+  background-color: #000000;
+  border-color: #000000;
+  color: white;
+}
+
+.grafico-barras {
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-end;
+  height: 220px;
+  border-left: 2px solid #ccc;
+  border-bottom: 2px solid #ccc;
+  padding: 10px;
+}
+
+.barra-grupo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 140px;
+}
+
+.barra {
+  width: 60px;
+  border-radius: 6px 6px 0 0;
+}
+
+.barra-azul { background-color: var(--pokemon-azul); }
+.barra-amarilla { background-color: var(--pokemon-amarillo); }
+.barra-negra { background-color: var(--pokemon-negro); }
+
+@media (max-width: 500px) {
+  .grafico-barras {
+    overflow-x: auto;
+    justify-content: flex-start;
+    gap: 20px;
+  }
+}
+
+input{
+    padding: 2px 5px;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    outline: none;
+    transition: 0.3s;
+    margin-top: 10px;
+    text-align: center;
+    font-weight: bold;
+    width: 15%;
+}
+
+input:focus {
+    border-color: var(--pokemon-azul);
+}
+
+.botones {
+    display: flex;
+    gap: 40px;
+    margin-top: 40px;
+    justify-content: center;
+}
+
+.botones .btn {
+    min-width: 100px;
+}
+
+select{
+    padding: 2px 5px;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    outline: none;
+    transition: 0.3s;
+    margin-top: 10px;
+    font-weight: bold;
+    width: 23%;
+}
+
+.logo-nav{
+  width: 60px;
+  height: auto;
+}
+
+.login-logo{
+  width: 120px;
+  height: auto;
+  margin-bottom: 15px;
+}
