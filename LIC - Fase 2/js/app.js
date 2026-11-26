@@ -41,30 +41,39 @@ function verificarPin(pin) {
   return validate({ pin: pin }, reglas);
 }
 
-//Controlar el botón de ingresar del Login: se valida el respectivo formato y comparación con el PIN guardado
+//Controlar el formulario de ingreso: valida el usuario y el PIN guardados
 function gestionarLogin() {
+  const usuarioDigitado = document.getElementById("usuarioInput").value.trim();
   const pinDigitado = document.getElementById("pinInput").value;
   const errores = verificarPin(pinDigitado);
 
+  if (usuarioDigitado === "") {
+    swal("Usuario requerido", "Debes escribir el nombre de usuario", "error");
+    return;
+  }
+
   if (errores) {
-    swal("El pin ingresado es inválido", errores.pin.join("\n"), "error");
+    swal("El PIN ingresado es inválido", errores.pin.join("\n"), "error");
     return;
   }
 
   const usuario = JSON.parse(localStorage.getItem("usuario"));
 
-  if (pinDigitado === usuario.pin) {
+  if (usuarioDigitado.toLowerCase() === usuario.nombre.toLowerCase() && pinDigitado === usuario.pin) {
     sessionStorage.setItem("sesionActiva", "true");
     window.location.href = "operaciones.html";
   } else {
-    swal("Acceso denegado", "El PIN ingresado no es correcto", "error");
+    swal("Acceso denegado", "El usuario o PIN ingresado no es correcto", "error");
   }
 }
 
 //Conexión de botón Ingresar del Login
-const botonIngresar = document.getElementById("btnIngresar");
-if (botonIngresar) {
-  botonIngresar.addEventListener("click", gestionarLogin);
+const formularioLogin = document.getElementById("loginForm");
+if (formularioLogin) {
+  formularioLogin.addEventListener("submit", function (evento) {
+    evento.preventDefault();
+    gestionarLogin();
+  });
 }
 
 //Se muestra el nombre y la cuenta reales del usuario

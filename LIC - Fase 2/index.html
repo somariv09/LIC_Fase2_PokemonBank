@@ -18,19 +18,18 @@
           <div class="card-body text-center">
             <img src="images/Logo.png" alt="logo" class="login-logo">
             <h3 class="card-title">Pokémon Bank</h3>
-            <p class="text-muted">Ingresa un PIN de 4 dígitos para continuar</p>
+            <p class="text-muted">Ingresa tu usuario y PIN de 4 dígitos para continuar</p>
 
-            <form>
+            <form id="loginForm">
+              <div class="form-group">
+                <input type="text" id="usuarioInput" class="form-control login-input" placeholder="Usuario" autocomplete="username">
+              </div>
+              <div class="form-group">
+                <input type="password" id="pinInput" class="form-control login-input text-center" maxlength="4" placeholder="••••" autocomplete="current-password" inputmode="numeric">
+              </div>
 
-  <form>
-  <div class="form-group">
-    <input type="password" id="pinInput" class="form-control text-center" maxlength="4" placeholder="••••">
-  </div>
-
-  <button type="button" id="btnIngresar" class="btn boton-pokemon-azul btn-block">Ingresar</button>
-</form>
-
-</form>
+              <button type="submit" id="btnIngresar" class="btn boton-pokemon-azul btn-block">Ingresar</button>
+            </form>
 
           </div>
         </div>
